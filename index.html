@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="favicon-beige.png">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Fixed desktop-width layout: phones and tablets render the full desktop site, scaled to fit -->
+<meta name="viewport" content="width=1280">
+<title>Carlo Cunanan · IT Support Officer</title>
+<meta name="description" content="Carlo Cunanan: IT Support Officer and RMIT Bachelor of IT graduate. Endpoint management, automation and infrastructure, plus the projects and PowerShell toolkit I've built.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261211a">
+<link rel="stylesheet" href="homelab.css?v=8">
+</head>
+<body>
+<!--
+  Hello, fellow source-reader. There's another side to this site.
+  Hint: the dark blue sphere at the top is more than decoration. Or just type: whoami
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c3 2.4 9 2.4 12 0v-4.5"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3M13 15h4"/></symbol>
+<symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5l8-1v7H3zM13 3.8 21 3v8h-8zM3 13h8v7l-8-1zM13 13h8v8l-8-.8z"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="i-git" viewBox="0 0 24 24"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9c0 6-12 3-12 6"/></symbol>
+<symbol id="i-graph" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 11l10-5M7 13l10 5"/></symbol>
+</defs></svg>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#home">Carlo Cunanan</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#toolkit">Toolkit</a></li>
+      <li><a href="#homelab">Home lab</a></li>
+      <li><a href="#rmit">RMIT</a></li>
+      <li><a href="#services">What I do</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="nav-cv"><a class="cvbtn sm" href="Carlo-Cunanan-Resume.pdf" target="_blank" rel="noopener" type="application/pdf"><span class="cv-in"><span class="cv-ico"><svg class="ic cv-doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></span><b>Résumé</b><svg class="ic cv-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <section class="hero" id="home">
+    <div class="orbs">
+      <div class="layer" data-d=".05" aria-hidden="true"><i class="orb o1"></i></div>
+      <div class="layer" data-d=".12" aria-hidden="true"><i class="orb o3"></i></div>
+      <!-- The easter egg. Clicking it wipes through to cc.html -->
+      <div class="layer" data-d=".2"><button class="orb o2 egg" type="button" data-href="cc.html" aria-label="Off the clock: see the personal side of Carlo"><span class="egg-tip">psst… off the clock?</span></button></div>
+    </div>
+    <div class="wrap">
+      <span class="role"><i></i>IT Support Officer · Endpoints, automation &amp; infrastructure</span>
+      <h1 aria-label="Carlo Cunanan"><span class="a">Carlo</span><span class="b">Cunanan</span></h1>
+      <p class="intro">I keep devices, accounts and infrastructure running smoothly, with Intune, Microsoft 365, Entra ID and a lot of PowerShell.</p>
+      <ul class="facts">
+        <li><b>Jamf → Intune</b><small>Apple fleet migration, led end to end</small></li>
+        <li><b>Google → M365</b><small>accounts, email and files, moved as a team</small></li>
+        <li><b>~3 yrs</b><small>hands-on IT experience</small></li>
+        <li><b>Distinction</b><small>Bachelor of IT, RMIT</small></li>
+      </ul>
+      <div class="hero-cta"><a class="cvbtn" href="Carlo-Cunanan-Resume.pdf" target="_blank" rel="noopener" type="application/pdf" aria-label="View my résumé (PDF, opens in a new tab)"><span class="cv-in"><span class="cv-ico"><svg class="ic cv-doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="cv-txt"><b>View my résumé</b><small>PDF · 1 page</small></span><svg class="ic cv-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a class="txtlink" href="#projects">See my work<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"><div class="track"><span>Endpoints</span><span>Automation</span><span>Infrastructure</span><span>Security</span><span>Support</span><span>Cloud</span></div></div>
+
+  <!-- ============================ PROJECTS ============================ -->
+  <section class="sec projects" id="projects">
+    <div class="wrap">
+      <div class="sh">
+        <div><span class="kick">Showcase</span><h2 class="rv">Selected projects</h2></div>
+        <p class="lead">Free Windows apps I designed, built and released myself, each one fixing a problem I kept running into.</p>
+      </div>
+      <div class="pgrid">
+
+        <!-- Headline apps. Screenshots are each app's own demo content: synthetic data only -->
+        <article class="pcard feat">
+          <div class="pshot"><div class="pwin"><img src="assets/packagepilot-install.png" width="1582" height="991" loading="lazy" alt="PackagePilot's Install app page, preparing a sample installer called Contoso Viewer with suggested settings filled in."></div></div>
+          <div class="pbody">
+            <div class="pmain">
+            <span class="kick">Free Windows 11 app · version 1.0</span>
+            <p class="hook">Ever waited weeks for a new app to reach everyone’s computer?</p>
+            <h3>PackagePilot</h3>
+            <p>PackagePilot turns any installer into a package that IT can send to every computer in one go. It writes the fiddly install, removal and “is it installed yet?” checks for you, so getting an app out takes minutes, not a day of scripting.</p>
+            </div>
+            <div class="pside">
+            <ul class="pfacts">
+              <li>Choose the installer, fill in a few details, and it builds the package</li>
+              <li>Shows every step before anything is built, so there are no surprises</li>
+              <li>Save your work, then rebuild in seconds when the next version comes out</li>
+            </ul>
+            <ul class="tags"><li><svg class="ic"><use href="#i-lock"/></svg>Free and open source</li><li><svg class="ic"><use href="#i-win"/></svg>Windows 11</li><li><svg class="ic"><use href="#i-code"/></svg>Built in C#</li></ul>
+            <div class="pacts">
+              <a class="pbtn" href="https://github.com/carlomac01/PackagePilot/releases/latest" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Download</a>
+              <a class="txtlink" href="https://github.com/carlomac01/PackagePilot" target="_blank" rel="noopener">See how it’s built<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pcard feat">
+          <div class="pshot"><div class="pwin"><img src="assets/graphpilot-rename.png" width="1784" height="1117" loading="lazy" alt="GraphPilot's Rename devices page in its demo mode, previewing new names for 277 made-up devices before anything changes."></div></div>
+          <div class="pbody">
+            <div class="pmain">
+            <span class="kick">Free Windows 11 app · version 1.0</span>
+            <p class="hook">Bulk changes for hundreds of devices, previewed before they run.</p>
+            <h3>GraphPilot</h3>
+            <p>GraphPilot finds an organisation’s computers and updates <em>hundreds</em> at once: rename them, sort them into groups, or make them check in for updates. Every change is shown device by device before anything happens, then applied with one click.</p>
+            </div>
+            <div class="pside">
+            <ul class="pfacts">
+              <li>Preview first: nothing changes until you’ve seen it and said yes</li>
+              <li>Signs in as you, so it can only do what you’re already allowed to do</li>
+              <li>A built-in demo with made-up devices, so anyone can try it safely</li>
+            </ul>
+            <ul class="tags"><li><svg class="ic"><use href="#i-lock"/></svg>Free and open source</li><li><svg class="ic"><use href="#i-win"/></svg>Windows 11</li><li><svg class="ic"><use href="#i-code"/></svg>Built in C#</li></ul>
+            <div class="pacts">
+              <a class="pbtn" href="https://github.com/carlomac01/GraphPilot/releases/latest" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Download</a>
+              <a class="txtlink" href="https://github.com/carlomac01/GraphPilot" target="_blank" rel="noopener">See how it’s built<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <h3 class="psub">Also built</h3>
+      <div class="pgrid sub">
+
+        <article class="pcard">
+          <div class="pshot shot"><div class="pwin"><img src="assets/combpilot-search.png" width="1582" height="991" loading="lazy" alt="CombPilot searching a folder of sample documents for 'Phase 2 Review', with matches found inside a text file, a Word file, a PowerPoint and a scanned memo."></div></div>
+          <div class="pbody">
+            <span class="kick">Free Windows 11 app</span>
+            <p class="hook">Full-text search for your own files, offline.</p>
+            <h3>CombPilot</h3>
+            <p>CombPilot searches <em>inside</em> every document in a folder, not just the file names: PDFs, Word, Excel, PowerPoint, even scanned pages. Everything stays on your own PC.</p>
+            <div class="pacts">
+              <a class="pbtn" href="https://github.com/carlomac01/CombPilot/releases/latest" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Download</a>
+              <a class="txtlink" href="https://github.com/carlomac01/CombPilot" target="_blank" rel="noopener">See how it’s built<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pcard">
+          <div class="pshot">
+            <div class="pmock app" aria-hidden="true"><div class="bd"><span class="tile hd">L.A.R.A</span><span class="tile">Loans</span><span class="tile">Assets</span><span class="tile">Repairs</span></div></div>
+          </div>
+          <div class="pbody">
+            <span class="kick">Microsoft Power Apps · in daily use</span>
+            <p class="hook">One app for an IT office’s loans, repairs and assets.</p>
+            <h3>L.A.R.A</h3>
+            <p>L.A.R.A keeps loan devices, repairs and 1,200+ assets in one simple app, so anyone can see what’s out, what’s broken and what’s next. I designed it, built it and rolled it out.</p>
+            <div class="pacts"><a class="pbtn" href="lara.html" data-portal data-label="L.A.R.A."><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg>Explore the app</a></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TOOLKIT ============================ -->
+  <section class="toolkit" id="toolkit">
+    <div class="wrap tk">
+      <div class="tk-copy">
+        <span class="kick">PowerShell Toolkit</span>
+        <h2 class="rv">Fixes from real fleet work, made reusable.</h2>
+        <p>The scripts I actually use for Intune and Windows endpoint work, rewritten as templates anyone can tailor. Fill in a form, then copy or download a ready-to-deploy script.</p>
+        <p>Everything runs in the browser. Inputs are validated, anything that looks like a credential is refused, and every generated variant is parse-checked before release.</p>
+        <dl class="tk-stats">
+          <div><b>10</b><small>scripts</small></div>
+          <div><b>4</b><small>categories</small></div>
+          <div><b>~155</b><small>variants parse-checked</small></div>
+        </dl>
+        <a class="pbtn" href="toolkit/" data-portal data-label="The toolkit."><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg>Open the toolkit</a>
+      </div>
+
+      <div class="ps" aria-label="Scripts in the toolkit">
+        <div class="ps-bar" aria-hidden="true"><i></i><i></i><i></i><span>Windows PowerShell</span></div>
+        <div class="ps-body">
+          <p class="ps-cmd" aria-hidden="true">PS C:\Toolkit&gt; <b>Get-Script</b> <em>-Category</em> <span class="ps-arg">*</span><span class="cr"></span></p>
+          <div class="ps-filter">
+            <button type="button" class="on" data-f="all" aria-pressed="true">All</button>
+            <button type="button" data-f="behaviour" aria-pressed="false">Endpoint behaviour</button>
+            <button type="button" data-f="ops" aria-pressed="false">Intune repair &amp; ops</button>
+            <button type="button" data-f="security" aria-pressed="false">Security &amp; recovery</button>
+            <button type="button" data-f="reporting" aria-pressed="false">Reporting</button>
+          </div>
+          <ul class="ps-list">
+            <li data-cat="behaviour"><button type="button" class="ps-row" aria-expanded="false"><span class="pfx">&gt;</span><span>Scheduled Task Deployer</span><span class="cat">Behaviour</span></button><div class="ps-pitch"><div><p>The house template behind most of my endpoint fixes. One Intune-deployable script drops a payload, writes a Task Scheduler definition and registers it, safely and repeatably.</p><small>Runs as: SYSTEM via Intune</small></div></div></li>
+            <li data-cat="behaviour"><button type="button" class="ps-row" aria-expanded="false"><span class="pfx">&gt;</span><span>Brightness Cap</span><span class="cat">Behaviour</span></button><div class="ps-pitch"><div><p>Caps screen brightness while a laptop is on battery, so student devices last a full school day.</p><small>Runs as: signed-in user, via a task installed by SYSTEM</small></div></div></li>
+            <li data-cat="behaviour"><button type="button" class="ps-row" aria-expanded="false"><span class="pfx">&gt;</span><span>Auto Display Mode</span><span class="cat">Behaviour</span></button><div class="ps-pitch"><div><p>Classroom wireless-display adapters kept connecting in Extend mode, leaving teachers presenting to an empty desktop. This forces Duplicate the moment one connects.</p><small>Runs as: signed-in user, via a task installed by SYSTEM</small></div></div></li>
+            <li data-cat="behaviour"><button type="button" class="ps-row" aria-expanded="false"><span class="pfx">&gt;</span><span>Touchscreen Toggle</span><span class="cat">Behaviour</span></button><div class="ps-pitch"><div><p>Turns touch digitisers on or off across a fleet: for exam devices, or for failing screens that ghost-touch until a repair arrives.</p><small>Runs as: SYSTEM (elevated)</small></div></div></li>
+            <li data-cat="ops"><button type="button" class="ps-row" aria-expanded="false"><span class="pfx">&gt;</span><span>Intune Sync &amp; Repair</span><span class="cat">Ops</span></button><div class="ps-pitch"><div><p>My first response to “the app or policy hasn’t arrived”. It kicks every sync path Intune has instead of waiting for the next check-in.</p><small>Runs as: SYSTEM or an elevated administrator</small></div></div></li>
+            <li data-cat="ops"><button type="button" class="ps-row" aria-expanded="false"><span class="pfx">&gt;</span><span>Restart with Countdown</span><span class="cat">Ops</span></button><div class="ps-pitch"><div><p>Devices that never restart stop applying updates and policy. This gives the user a visible countdown, then restarts on schedule.</p><small>Runs as: SYSTEM via Intune Remediations</small></div></div></li>
+            <li data-cat="ops"><button type="button" class="ps-row" aria-expanded="false"><span class="pfx">&gt;</span><span>Win32 App Redeploy</span><span class="cat">Ops</span></button><div class="ps-pitch"><div><p>Forces Intune to reinstall one or all Win32 apps by clearing the extension’s cached install state and its retry schedule.</p><small>Runs as: SYSTEM or an elevated administrator</small></div></div></li>
+            <li data-cat="ops"><button type="button" class="ps-row" aria-expanded="false"><span class="pfx">&gt;</span><span>Edge Profile Reset</span><span class="cat">Ops</span></button><div class="ps-pitch"><div><p>Fixes the “can’t sign in to Edge” loop by resetting the profile cleanly, with an opt-in escalation to a full reinstall.</p><small>Runs as: the affected user, or an administrator for escalation</small></div></div></li>
+            <li data-cat="security"><button type="button" class="ps-row" aria-expanded="false"><span class="pfx">&gt;</span><span>Remote Lock &amp; Unlock</span><span class="cat">Security</span></button><div class="ps-pitch"><div><p>A lost-device lock that doesn’t wipe anything. It disables every sign-in method, puts recovery instructions on the login screen, and reverses cleanly from Intune.</p><small>Runs as: SYSTEM via Intune Remediations</small></div></div></li>
+            <li data-cat="reporting"><button type="button" class="ps-row" aria-expanded="false"><span class="pfx">&gt;</span><span>Device Health Report</span><span class="cat">Reporting</span></button><div class="ps-pitch"><div><p>Collects what I need to triage a device in one pass: uptime, pending reboot, Entra join, Intune enrolment, IME activity, latest update and network.</p><small>Runs as: SYSTEM via Intune Remediations, or locally</small></div></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ HOME LAB ============================ -->
+  <!-- The 3D rack is drawn by homelab.js from the unit list below (data-k, data-top, data-u, data-d).
+       Each unit's details live in .hl-info[data-k]. -->
+  <section class="sec homelab" id="homelab">
+    <div class="wrap">
+      <div class="sh">
+        <div><span class="kick">Home lab</span><h2 class="rv">A small rack, built properly.</h2></div>
+        <p class="lead">A 10-inch DeskPi RackMate T1 I’m building at home to practise the infrastructure side of IT: networking, virtualisation and backups. Drag it around, then pick a unit to see what it’s for.</p>
+      </div>
+
+      <div class="hl">
+        <div class="hl-stagewrap">
+          <div class="hl-stage" role="img" aria-label="Interactive 3D model of the rack. Use the unit list to explore it with a keyboard."></div>
+          <div class="hl-ctrl" role="group" aria-label="Rack view">
+            <button type="button" data-view="front" aria-pressed="true">Front</button>
+            <button type="button" data-view="side" aria-pressed="false">Side</button>
+            <button type="button" data-view="rear" aria-pressed="false">Rear</button>
+            <button type="button" data-view="explode" aria-pressed="false">Exploded</button>
+          </div>
+          <p class="hl-hint" aria-hidden="true">Drag to turn · click a unit to slide it out</p>
+        </div>
+
+        <div class="hl-side">
+          <ol class="hl-list" aria-label="Units, top to bottom" data-ru="8">
+            <li><button type="button" data-k="screen" data-top="0" data-u="2" data-d="44"><span class="u">U1–2</span>Touch display</button></li>
+            <li><button type="button" data-k="switch" data-top="2" data-u="1" data-d="126"><span class="u">U3</span>PoE switch</button></li>
+            <li><button type="button" data-k="patch" data-top="3" data-u=".5" data-d="44"><span class="u">U4</span>Patch panel</button></li>
+            <li><button type="button" data-k="brush" data-top="3.5" data-u=".5" data-d="24"><span class="u">U4</span>Brush panel</button></li>
+            <li><button type="button" data-k="sbc" data-top="4" data-u="1" data-d="110"><span class="u">U5</span>Pi nodes</button></li>
+            <li><button type="button" data-k="mini" data-top="5" data-u="1" data-d="179"><span class="u">U6</span>Mini PC</button></li>
+            <li><button type="button" data-k="hdd" data-top="7" data-u="1" data-d="150"><span class="u">U8</span>Drive bay</button></li>
+            <li><button type="button" data-k="fan" data-top="6" data-u="2" data-d="40" data-rear="1"><span class="u">U7–8 rear</span>Fan unit</button></li>
+          </ol>
+
+          <div class="hl-card" aria-live="polite">
+            <div class="hl-info on" data-k="rack">
+              <span class="hl-pos">7 of 8U · build in progress</span>
+              <h3>The plan</h3>
+              <p>A DeskPi RackMate T1, 10 inches wide, laid out with a few basic rules:</p>
+              <ul class="hl-rules">
+                <li><b>Airflow front to back.</b> The fan unit sits on the rear rails at the very bottom, behind the drive bay, pulling heat from the hard drives out the back.</li>
+                <li><b>Weight low.</b> The drive bay and its two hard drives sit at the bottom.</li>
+                <li><b>Short patches.</b> The patch panel sits directly below the switch, on 15 cm leads, with the brush panel beside it to take cables through to the back.</li>
+                <li><b>Room to grow.</b> U7 is left free for the next unit, instead of being packed full on day one.</li>
+                <li><b>One cable, not two.</b> The Pi 5 takes its power and data from the switch over PoE.</li>
+              </ul>
+            </div>
+            <div class="hl-info" data-k="fan">
+              <span class="hl-pos">U7–8 · rear · 2U</span>
+              <h3>Fan unit</h3>
+              <p class="hl-what">GeeekPi 2U fan panel: two 70 mm fans with a temperature sensor and an automatic mode.</p>
+              <p>Mounted on the rear rails at the very bottom of the rack, behind the drive bay, so it exhausts heat from the hard drives, which run hottest and fail fastest when they cook. In automatic mode the fans stay off below a set temperature and ramp up as it warms.</p>
+              <p class="hl-tags"><span>Hardware</span><span>Environment</span></p>
+            </div>
+            <div class="hl-info" data-k="screen">
+              <span class="hl-pos">U1–2 · 2U</span>
+              <h3>Touch display</h3>
+              <p class="hl-what">DeskPi 7.84-inch touchscreen, 1280 × 400, built for 10-inch 2U racks.</p>
+              <p>Planned as a status board for the rack: which services are up, storage health and switch load, at a glance.</p>
+              <p class="hl-tags"><span>Monitoring</span></p>
+            </div>
+            <div class="hl-info" data-k="patch">
+              <span class="hl-pos">U4 · 0.5U</span>
+              <h3>Patch panel</h3>
+              <p class="hl-what">12-port CAT6 patch panel, 0.5U, with 15 cm CAT6 patch leads.</p>
+              <p>Every run terminates here and patches straight up to the switch above, so no cable crosses the rack.</p>
+              <p class="hl-tags"><span>Cabling</span><span>Documentation</span></p>
+            </div>
+            <div class="hl-info" data-k="switch">
+              <span class="hl-pos">U3 · 1U</span>
+              <h3>PoE switch</h3>
+              <p class="hl-what">TP-Link LS1210GP: eight gigabit PoE+ ports, a gigabit uplink and an SFP port, with a 61 W PoE budget. Held in a 3D-printed 1U faceplate.</p>
+              <p>Powers the Pi nodes over their network cables, budgeted against the 61 W total and the 30 W per-port limit.</p>
+              <p class="hl-tags"><span>Networking</span><span>Power planning</span></p>
+            </div>
+            <div class="hl-info" data-k="brush">
+              <span class="hl-pos">U4 · 0.5U</span>
+              <h3>Brush panel</h3>
+              <p class="hl-what">0.5U brush strip for cable pass-through, paired with the patch panel in one 1U slot.</p>
+              <p>Cables go through to the back here instead of across the front, so every port stays visible and reachable.</p>
+              <p class="hl-tags"><span>Cabling</span></p>
+            </div>
+            <div class="hl-info" data-k="sbc">
+              <span class="hl-pos">U5 · 1U</span>
+              <h3>Pi nodes</h3>
+              <p class="hl-what">A 3D-printed 1U dual Raspberry Pi 5 mount with the network and USB ports facing forward, holding a Raspberry Pi 5 with a Waveshare PoE HAT (F), and an Orange Pi 4 Pro.</p>
+              <p>Low-power Linux nodes for the always-on services I’m setting up: network-wide DNS filtering and uptime checks for everything else in the rack.</p>
+              <p class="hl-tags"><span>Linux</span><span>DNS and DHCP</span><span>Networking</span></p>
+            </div>
+            <div class="hl-info" data-k="mini">
+              <span class="hl-pos">U6 · 1U</span>
+              <h3>Mini PC</h3>
+              <p class="hl-what">Lenovo ThinkCentre M70q Gen 5 Tiny in a 3D-printed 1U mount.</p>
+              <p>The hypervisor. It will host a Windows Server and Active Directory lab I can break and rebuild, plus test machines for Intune and PowerShell work.</p>
+              <p class="hl-tags"><span>Windows Server</span><span>Active Directory</span><span>Virtualisation</span></p>
+            </div>
+            <div class="hl-info" data-k="hdd">
+              <span class="hl-pos">U8 · 1U</span>
+              <h3>Drive bay</h3>
+              <p class="hl-what">A 3D-printed 1U hot-swap bay holding two 4 TB Seagate IronWolf NAS drives side by side.</p>
+              <p>A mirrored backup target for the lab. The drives slide out from the front, so replacing a failed disk doesn’t mean pulling the rack apart. The plan is to test-restore backups, not just take them.</p>
+              <p class="hl-tags"><span>Backup and recovery</span><span>Storage</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ RMIT ============================ -->
+  <section class="sec rmit" id="rmit">
+    <div class="wrap">
+      <div class="sh">
+        <div><span class="kick">University</span><h2 class="rv">My degree, live</h2></div>
+        <p class="lead">My uni work, ready to open and use.</p>
+      </div>
+      <article class="pcard wide">
+        <div class="pshot">
+          <div class="pmock" aria-hidden="true"><div class="mb"><i></i><i></i><i></i><span>carlocunanan.com/rmit</span></div><div class="bd"><i class="ln h" style="--i:0"></i><i class="ln" style="--i:1"></i><i class="ln" style="--i:2;width:86%"></i><i class="ln" style="--i:3;width:64%"></i><i class="ln" style="--i:4;width:78%"></i><span class="stamp">9 projects</span></div></div>
+        </div>
+        <div class="pbody">
+          <span class="kick">RMIT · Bachelor of IT, with Distinction</span>
+          <p class="hook">What I built at university.</p>
+          <h3>RMIT projects</h3>
+          <p>Nine projects from my degree, from a text adventure game and a desktop app to websites and databases. Each one has a short case study with screenshots: what the brief asked for, what I built and the skills it shows.</p>
+          <ul class="tags"><li><svg class="ic"><use href="#i-cap"/></svg>Distinction degree</li><li><svg class="ic"><use href="#i-code"/></svg>Java · PHP · SQL · JavaScript</li></ul>
+          <div class="pacts">
+            <a class="pbtn" href="rmit.html" data-portal data-label="RMIT projects."><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg>Explore the projects</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ SERVICES (moved from the original page) ============================ -->
+  <section class="services" id="services">
+    <div class="sv-stage">
+      <div class="sv-calm"><div class="wrap split">
+      <h2 class="rv">What I do</h2>
+      <div>
+        <p class="lead">I take ownership of the work in front of me and see it through to done: following the process, writing it up and leaving it built to last.</p>
+        <dl class="rows">
+        </dl>
+      </div>
+    </div></div>
+      <div class="sv-dark">
+        <div class="beats">
+          <p class="beat"><span>Let’s be <em>direct</em>.</span></p>
+          <p class="beat"><span>Job titles don’t fix problems. <em>People</em> do.</span></p>
+          <div class="beat trio"><span class="st3">
+            <span><b>Deploy<em>.</em></b><small>Set up laptops, switches and cabling, and check everything works before it’s handed over.</small></span>
+            <span><b>Fix<em>.</em></b><small>Trace faults from the device out to the network, fix what I can on the spot and escalate the rest with the details written up.</small></span>
+            <span><b>Track<em>.</em></b><small>Follow every device from deployment to secure disposal, so each one is accounted for and no data leaves with it.</small></span>
+          </span></div>
+          <div class="beat trio"><span class="st3">
+            <span><b>Automate<em>.</em></b><small>Turn repetitive jobs into PowerShell and Bash scripts that run the same way every time.</small></span>
+            <span><b>Secure<em>.</em></b><small>Enforce security policy, from MFA and Defender to cameras and door access.</small></span>
+            <span><b>Support<em>.</em></b><small>Stay calm under pressure, keep people updated and explain the fix in plain English.</small></span>
+          </span></div>
+          <p class="beat"><span>That’s the job. <em>Let’s talk.</em></span></p>
+        </div>
+      </div>
+      <div class="sv-fx" aria-hidden="true"><i class="vg"></i></div>
+    </div>
+  </section>
+
+  <!-- ============================ CONTACT ============================ -->
+  <section class="sec alt contact" id="contact">
+    <div class="cl-orbs" aria-hidden="true">
+      <div class="clayer" data-d=".05"><i class="corb c1"></i></div>
+      <div class="clayer" data-d=".12"><i class="corb c3"></i></div>
+      <div class="clayer" data-d=".2"><i class="corb c2"></i></div>
+    </div>
+    <div class="ghost" aria-hidden="true">Ready</div>
+    <div class="wrap ct">
+      <h2 class="rv">Contact</h2>
+      <p class="say"><span class="w" style="--i:0">Hiring?</span> <span class="w" style="--i:1">Get</span> <span class="w" style="--i:2">in</span> <span class="w hl" style="--i:3">touch.</span></p>
+      <p class="clead">Email is the quickest way to reach me, and my résumé has the full detail.</p>
+      <dl class="cfacts rv">
+        <div><dt>Looking for</dt><dd>IT support, service desk and data centre roles</dd></div>
+        <div><dt>Based in</dt><dd>Melbourne, VIC</dd></div>
+        <div><dt>Work rights</dt><dd>Australian citizen</dd></div>
+        <div><dt>Licence</dt><dd>VIC driver licence</dd></div>
+      </dl>
+      <div class="mailrow"><a class="mail" href="mailto:carlomac.01@outlook.com?subject=Role%20enquiry">carlomac.01@outlook.com</a><button class="copybtn" type="button">Copy email</button></div>
+      <div class="cv-row"><a class="cvbtn" href="Carlo-Cunanan-Resume.pdf" target="_blank" rel="noopener" type="application/pdf" aria-label="View my résumé (PDF, opens in a new tab)"><span class="cv-in"><span class="cv-ico"><svg class="ic cv-doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="cv-txt"><b>View my résumé</b><small>PDF · 1 page</small></span><svg class="ic cv-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+      <ul class="links">
+        <li><a href="https://www.linkedin.com/in/carlo-cunanan" target="_blank" rel="noopener"><svg class="ic"><path d="M4 9h4v11H4zM6 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h4v1.6c.7-1.2 2-1.9 3.6-1.9 3 0 3.4 2 3.4 4.6V20h-4v-6c0-1.4 0-2.4-1.5-2.4S14 12.6 14 14v6h-4z"/></svg>LinkedIn</a></li>
+        <li><a href="https://github.com/carlomac01" target="_blank" rel="noopener"><svg class="ic"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9c0 6-12 3-12 6"/></svg>GitHub</a></li>
+      </ul>
+      <p class="sign">Thanks for your time.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">© 2026 Carlo Cunanan</footer>
+<div class="shutter" aria-hidden="true"><i></i><i></i></div><div class="flash" aria-hidden="true"></div>
+<script src="script.js?v=20261210b"></script>
+<script src="homelab.js?v=7"></script>
+</body>
+</html>

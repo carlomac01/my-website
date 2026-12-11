@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=1280">
+<title>Voter registration and ballot · RMIT projects · Carlo Cunanan</title>
+<meta name="description" content="A PHP and Oracle web app for voter checks and electronic House of Representatives ballots, built for RMIT Database Applications, Assessment 4.">
+<link rel="icon" type="image/png" href="../favicon-beige.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="rmit.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">Carlo Cunanan</a><nav><a class="pill" href="../rmit.html">&larr; All RMIT projects</a></nav></div></header>
+
+<main>
+  <section class="p-head wrap">
+    <span class="kick">ISYS1101 Database Applications · 2023 · Assessment 4</span>
+    <h1>Voter registration and ballot</h1>
+    <p class="lede">A web front end for the electoral database. Voters are checked against the electoral roll, given a ballot only if they haven’t already voted, and taken to their own electorate’s ballot, where their numbered preferences are stored.</p>
+    <ul class="tags"><li>PHP</li><li>Oracle (OCI8)</li><li>jQuery AJAX</li><li>Sequences</li><li>Oracle vs MongoDB report</li></ul>
+  </section>
+
+  <section class="wrap shots"><figure><img src="shots/voting-1.jpg" alt="Electoral roll search" loading="lazy" decoding="async"><figcaption>Electoral roll search</figcaption></figure><figure><img src="shots/voting-2.jpg" alt="Ballot paper for one electorate (candidate list supplied with the assessment)" loading="lazy" decoding="async"><figcaption>Ballot paper for one electorate (candidate list supplied with the assessment)</figcaption></figure></section>
+
+  <section class="wrap cs">
+    <div><h3>The brief</h3><p>Build a web application on top of an Oracle database, and write a report comparing Oracle with MongoDB for the same system.</p></div>
+    <div><h3>What I built</h3><ul><li>Name and address checks against the electoral roll, using AJAX calls to PHP</li><li>A rule that each voter can vote only once</li><li>Ballots specific to each electorate, with preferences stored in Oracle</li><li>A report comparing Oracle and MongoDB for this kind of system</li></ul></div>
+    <div><h3>Skills it shows</h3><ul><li>Connecting PHP to Oracle</li><li>AJAX with jQuery</li><li>Form validation</li><li>Comparing databases for a real use case</li></ul></div>
+  </section>
+
+  <p class="wrap onreq"><span>The code and written work aren’t published here, to stay within RMIT’s academic integrity rules. I’m happy to walk through them in an interview.</span></p>
+
+  <nav class="wrap pnav" aria-label="Projects"><a href="mongodb.html">&larr; Previous: MongoDB</a><a href="../rmit.html">All RMIT projects &rarr;</a></nav>
+</main>
+<footer class="site wrap">Coursework from my Bachelor of Information Technology at RMIT University.</footer>
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=1280">
+<title>L.A.R.A · Power Apps · Carlo Cunanan</title>
+<meta name="description" content="L.A.R.A, a Microsoft Power Apps canvas app by Carlo Cunanan for loan devices, assets, repairs and accounts. Explore both versions in a working mock of Power Apps Studio.">
+<link rel="icon" type="image/png" href="favicon-beige.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:wght@400;500;600&family=Lato:wght@100;300;400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lara/lara.css?v=9">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" data-portal="light" data-label="Back to work.">Carlo Cunanan <span>/ L.A.R.A</span></a>
+  <nav>
+    <a href="#studio">Studio</a>
+    <a href="#changes">v1 → v2</a>
+    <a href="#build">How it’s built</a>
+    <a class="pill" href="index.html#projects" data-portal="light" data-label="Back to work."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to work</a>
+  </nav>
+</div></header>
+
+<main>
+  <!-- ============================ HERO ============================ -->
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <span class="kick"><i class="pa-mark" aria-hidden="true"></i>Microsoft Power Apps · Canvas app · in daily use</span>
+      <h1>L.A.R.A</h1>
+      <p class="expand"><b>L</b>oan · <b>A</b>sset · <b>R</b>epair · <b>A</b>ccount</p>
+      <p class="lede">An app I designed, built and rolled out for a school IT team. It brings the loan devices, the asset register and repairs into one place that anyone on the team can pick up. I rebuilt it from the ground up for version 2.</p>
+      <div class="hero-cta">
+        <a class="btn pa" href="#studio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>Open it in the studio</a>
+        <a class="btn ghost" href="#changes">What changed in v2</a>
+      </div>
+    </div>
+    <dl class="hero-facts">
+      <div><dt>Screens</dt><dd><span data-v1>44</span><span data-v2>48</span></dd></div>
+      <div><dt>Controls</dt><dd><span data-v1>1,800+</span><span data-v2>2,700+</span></dd></div>
+      <div><dt>Data sources</dt><dd>Dataverse + Excel Online</dd></div>
+      <div><dt>Named formulas</dt><dd><span data-v1>None yet</span><span data-v2>42 + 27 design tokens</span></dd></div>
+    </dl>
+  </section>
+
+  <!-- ============================ STUDIO ============================ -->
+  <section class="studio-sec" id="studio">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kick">Explore both versions</span>
+          <h2>Pick a screen, or tap around the phone.</h2>
+          <p>This is a working mock of Power Apps Studio. The tree on the left holds each version’s screens, and the formula bar shows the real formula behind each one. The data is made up.</p>
+        </div>
+        <div class="vswitch" role="radiogroup" aria-label="App version">
+          <button type="button" role="radio" aria-checked="false" data-ver="1"><b>Version 1</b><small>The original</small></button>
+          <button type="button" role="radio" aria-checked="true" data-ver="2"><b>Version 2</b><small>The rebuild</small></button>
+        </div>
+      </div>
+
+      <div class="studio" data-ver="2">
+        <!-- Studio header, like the maker portal -->
+        <div class="st-head">
+          <span class="st-waffle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <b class="st-prod">Power Apps</b><span class="st-sep">|</span><span class="st-app">LARA · <em class="st-vname">Version 2</em></span>
+          <span class="st-saved"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>All changes saved</span>
+          <span class="st-env">Environment: Production</span>
+        </div>
+        <!-- Command bar -->
+        <div class="st-cmd" aria-hidden="true">
+          <span class="cmd"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Back</span>
+          <span class="cmd"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Insert</span>
+          <span class="cmd"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 10h16"/></svg>Add data</span>
+          <span class="cmd"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9 5v14"/></svg>New screen</span>
+          <span class="cmd"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16"/></svg>Theme</span>
+          <span class="cmd"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h3l2-6 4 12 2-6h3"/></svg>Monitor</span>
+          <span class="cmd-r">
+            <span class="cmd"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>App checker</span>
+            <span class="cmd play"><svg class="ic" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg></span>
+            <span class="cmd pub">Publish</span>
+          </span>
+        </div>
+        <!-- Formula bar -->
+        <div class="st-fx">
+          <span class="fx-prop"><span class="fx-ctl">btnHomeCheckOut</span><span class="fx-dot">.</span><b class="fx-name">OnSelect</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+          <span class="fx-eq">=</span><span class="fx-f"><i>f</i>x</span>
+          <pre class="fx-code" tabindex="0" aria-label="Formula"><code></code></pre>
+        </div>
+
+        <div class="st-body">
+          <!-- Tree view -->
+          <aside class="st-tree" aria-label="Screens">
+            <div class="pane-h"><b>Tree view</b><span class="pane-tabs"><span class="on">Screens</span><span>Components</span></span></div>
+            <div class="tree-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Search</div>
+            <div class="tree"></div>
+          </aside>
+
+          <!-- Canvas -->
+          <div class="st-canvas">
+            <div class="phone" aria-live="polite">
+              <div class="notify" data-notify hidden style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span></span></div>
+
+              <!-- ===================== VERSION 1 SCREENS (640 × 1136 phone, shown at half size) ===================== -->
+              <div class="scr v1" data-v="1" data-id="home">
+                <div class="v1-water" aria-hidden="true"></div>
+                <div class="v1-letters">
+                  <button type="button" data-go="loan"><span>L</span><small>Loan</small></button>
+                  <button type="button" data-go="asset"><span>A</span><small>Asset</small></button>
+                  <button type="button" data-go="repair"><span>R</span><small>Repair</small></button>
+                  <button type="button" data-go="account" class="off"><span>A</span><small>Account</small></button>
+                </div>
+              </div>
+
+              <div class="scr v1" data-v="1" data-id="loan">
+                <h3 class="v1-title">Loan Management System</h3>
+                <div class="v1-menu">
+                  <button type="button" data-go="checkout">Check Out</button>
+                  <button type="button" data-go="checkin">Check In</button>
+                  <button type="button" data-go="alldevices">All Loan Devices</button>
+                </div>
+                <div class="v1-bar"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
+              </div>
+
+              <div class="scr v1" data-v="1" data-id="checkout">
+                <div class="v1-head"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span>Check Out</span></div>
+                <div class="v1-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Search items" data-q aria-label="Search devices to check out"></div>
+                <ul class="v1-list" data-list></ul>
+                <div class="v1-bar"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
+              </div>
+
+              <div class="scr v1" data-v="1" data-id="checkin">
+                <div class="v1-head"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span>Check In</span></div>
+                <div class="v1-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Search items" data-q aria-label="Search devices on loan"></div>
+                <ul class="v1-list" data-list></ul>
+                <div class="v1-bar"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
+              </div>
+
+              <div class="scr v1" data-v="1" data-id="alldevices">
+                <div class="v1-head"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span>All Loan Devices</span></div>
+                <div class="v1-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Search items" data-q aria-label="Search all loan devices"></div>
+                <ul class="v1-list" data-list></ul>
+                <div class="v1-bar"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
+              </div>
+
+              <div class="scr v1" data-v="1" data-id="loandetail">
+                <div class="v1-head"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span data-slot="title">Loan device</span></div>
+                <div class="v1-detail" data-slot="body"></div>
+                <div class="v1-bar"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
+              </div>
+
+              <div class="scr v1" data-v="1" data-id="asset">
+                <h3 class="v1-title">Asset Management System</h3>
+                <div class="v1-menu">
+                  <button type="button" data-go="scan">Scan</button>
+                  <button type="button" data-go="search">Search</button>
+                </div>
+                <div class="v1-bar"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
+              </div>
+
+              <div class="scr v1" data-v="1" data-id="scan">
+                <div class="v1-head"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span>Scan</span></div>
+                <div class="v1-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Search items" aria-label="Search assets" readonly><button type="button" class="v1-scanbtn" data-act="scan">Scan</button></div>
+                <div class="scanview" data-scanview><i class="laser"></i><span>Point the camera at an asset tag</span></div>
+                <div class="scanres" data-scanres hidden>
+                  <div class="v1-card"><b>Laptop · #A10482</b><span>Surface Laptop 5 · S/N 0F3K9-2210</span><span class="ok">Audited today · back in stock</span><small>Notes: Previous Owner: Hannah Ward;</small></div>
+                </div>
+                <div class="v1-bar"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
+              </div>
+
+              <div class="scr v1" data-v="1" data-id="search">
+                <div class="v1-head"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span>Search</span></div>
+                <div class="v1-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Serial, asset number, person or model" data-q aria-label="Search assets"></div>
+                <ul class="v1-list" data-list></ul>
+                <div class="v1-bar"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
+              </div>
+
+              <div class="scr v1" data-v="1" data-id="assetdetail">
+                <div class="v1-head"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span data-slot="title">Asset</span></div>
+                <div class="v1-detail" data-slot="body"></div>
+                <div class="v1-bar"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
+              </div>
+
+              <div class="scr v1" data-v="1" data-id="repair">
+                <h3 class="v1-title">Repair Data</h3>
+                <div class="v1-menu">
+                  <button type="button" class="ext" data-act="sheet" data-mode="all">All Repairs<small>Opens the repair spreadsheet</small></button>
+                  <button type="button" class="ext" data-act="sheet" data-mode="done">Completed<small>Opens the repair spreadsheet</small></button>
+                  <button type="button" class="ext" data-act="sheet" data-mode="unpaid">Unpaid<small>Opens the repair spreadsheet</small></button>
+                </div>
+                <div class="v1-bar"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
+              </div>
+
+              <div class="scr xl" data-v="1" data-id="sheet">
+                <div class="xl-bar"><button type="button" data-act="back" aria-label="Close the spreadsheet"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Repair log.xlsx</b><span>Excel Online</span></div>
+                <div class="xl-filter" data-slot="filter"></div>
+                <div class="xl-grid" data-slot="body"></div>
+              </div>
+
+              <div class="scr v1" data-v="1" data-id="account">
+                <span class="offtag">Switched off in the shipped app</span>
+                <h3 class="v1-title">Account Details</h3>
+                <div class="v1-grid">
+                  <button type="button" data-act="form" data-mode="se">Student Entry</button>
+                  <button type="button" data-act="form" data-mode="sx">Student Exit</button>
+                  <button type="button" data-act="form" data-mode="te">Staff Entry</button>
+                  <button type="button" data-act="form" data-mode="tx">Staff Exit</button>
+                  <button type="button" data-act="reg" data-mode="student">Student</button>
+                  <button type="button" data-act="reg" data-mode="staff">Staff</button>
+                  <button type="button" data-act="reg" data-mode="other">Other</button>
+                  <button type="button" data-go="pwgen">Password</button>
+                </div>
+                <div class="v1-bar"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
+              </div>
+
+              <div class="scr v1" data-v="1" data-id="register">
+                <span class="offtag">Switched off in the shipped app</span>
+                <div class="v1-head"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span data-slot="title">Student Accounts</span></div>
+                <div class="v1-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Search items" data-q aria-label="Search accounts"></div>
+                <ul class="v1-list short" data-list></ul>
+                <div class="v1-bar"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
+              </div>
+
+              <div class="scr v1" data-v="1" data-id="accountdetail">
+                <span class="offtag">Switched off in the shipped app</span>
+                <div class="v1-head"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span data-slot="title">Account</span></div>
+                <div class="v1-detail" data-slot="body"></div>
+                <div class="v1-bar"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
+              </div>
+
+              <div class="scr v1" data-v="1" data-id="entry">
+                <span class="offtag">Switched off in the shipped app</span>
+                <div class="v1-head"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span data-slot="title">Student Entry</span><button type="button" class="v1-save" data-act="saveform" aria-label="Save">✓</button></div>
+                <div class="v1-form" data-slot="body"></div>
+              </div>
+
+              <div class="scr v1" data-v="1" data-id="pwgen">
+                <span class="offtag">Switched off in the shipped app</span>
+                <div class="v1-head"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span>Generate Password</span></div>
+                <h3 class="v1-title big">Generate Password</h3>
+                <div class="v1-toggle" role="radiogroup" aria-label="Account type"><button type="button" class="on" data-act="pwkind">Student</button><button type="button" data-act="pwkind">Staff</button></div>
+                <output class="v1-pwout" data-pw>Example-4821</output>
+                <button type="button" class="v1-genbtn" data-act="gen">Generate</button>
+                <div class="v1-bar"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
+              </div>
+
+              <!-- ===================== VERSION 2 SCREENS ===================== -->
+              <div class="scr v2" data-v="2" data-id="home">
+                <div class="v2-bar"><b>LARA</b><span>Loan Asset Repair Account</span></div>
+                <div class="v2-strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <div class="v2-body">
+                  <h3 class="v2-h">What would you like to do?</h3>
+                  <p class="v2-sec">Loan</p>
+                  <button type="button" class="v2-card" data-go="loanhub"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H4zM2 19h20"/></svg><b>Check out or check in</b><span>Find a device, then lend it or return it</span></button>
+                  <button type="button" class="v2-card" data-go="alldevices"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b>All loan devices</b><span>Filter by status, add or remove devices</span></button>
+                  <button type="button" class="v2-card" data-act="overdue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><b>Overdue loans</b><span>Devices on loan longer than you choose</span></button>
+                  <button type="button" class="v2-card" data-go="loanstats"><svg viewBox="0 0 24 24"><path d="M5 19V10M12 19V5M19 19v-7"/></svg><b>Loan statistics</b><span>Who has devices, by year level and time out</span></button>
+                  <p class="v2-sec">Assets</p>
+                  <button type="button" class="v2-card" data-go="scan"><svg viewBox="0 0 24 24"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M7 12h10"/></svg><b>Scan an asset</b><span>Scan a barcode to find and audit an asset</span></button>
+                  <button type="button" class="v2-card" data-go="assetsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><b>Find an asset</b><span>Search by asset number, serial, person or model</span></button>
+                  <button type="button" class="v2-card" data-go="assetstats"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><b>Asset statistics</b><span>Students, staff, models, year levels and audits</span></button>
+                  <p class="v2-sec">Repairs</p>
+                  <button type="button" class="v2-card" data-go="repairs"><svg viewBox="0 0 24 24"><path d="M14 7a4 4 0 0 1 5.5-3.7l-2.8 2.8 2 2 2.8-2.8A4 4 0 0 1 16 12l-8 8a2.1 2.1 0 0 1-3-3l8-8"/></svg><b>Repair records</b><span>Repair log, statistics and payment status</span></button>
+                  <p class="v2-sec">Account <em class="v2-off">Switched off</em></p>
+                  <button type="button" class="v2-card" data-go="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><b>Accounts</b><span>Start and finish staff and student accounts</span></button>
+                </div>
+              </div>
+
+              <div class="scr v2" data-v="2" data-id="loanhub">
+                <div class="v2-bar"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>LARA</b><span>Loan devices</span></div>
+                <div class="v2-body">
+                  <h3 class="v2-h">Loan devices</h3>
+                  <p class="v2-meta">Lend, return and manage the school’s loan devices.</p>
+                  <div class="v2-two">
+                    <button type="button" class="v2-big" data-go="checkout"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><b>Check out</b><span data-count="in">Devices ready to lend</span></button>
+                    <button type="button" class="v2-big" data-go="checkin"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><b>Check in</b><span data-count="out">Devices on loan</span></button>
+                  </div>
+                  <button type="button" class="v2-card" data-go="alldevices"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b>All loan devices</b><span>Filter by status, add or remove devices</span></button>
+                  <p class="v2-ptitle pad" data-anchor="overdue">Overdue</p>
+                  <div class="v2-panel">
+                    <p class="v2-meta" data-overdue-label>On loan for 7 days or more</p>
+                    <input type="range" min="1" max="90" value="7" class="v2-slider" data-overdue aria-label="Minimum number of days on loan">
+                    <p class="v2-hint">Drag the slider from 1 to 90 days. Devices are listed longest first.</p>
+                  </div>
+                  <ul class="v2-list" data-list="overdue"></ul>
+                </div>
+              </div>
+
+              <div class="scr v2" data-v="2" data-id="checkout">
+                <div class="v2-bar"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>LARA</b><span>Loan devices</span></div>
+                <div class="v2-body">
+                  <h3 class="v2-h">Check out a device</h3>
+                  <p class="v2-meta">Every loan device, A to Z. Select one that’s checked in to lend it.</p>
+                  <label class="v2-input s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Device name, number or person" data-q aria-label="Search devices to check out"></label>
+                  <p class="v2-count" data-count></p>
+                  <ul class="v2-list" data-list></ul>
+                </div>
+              </div>
+
+              <div class="scr v2" data-v="2" data-id="checkoutedit">
+                <div class="v2-bar"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>LARA</b><span>Loan devices</span></div>
+                <div class="v2-body">
+                  <h3 class="v2-h" data-slot="title">Check out</h3>
+                  <p class="v2-meta">Enter who is borrowing the device, then confirm. Nothing is saved until you choose Confirm check-out.</p>
+                  <div class="v2-panel"><p class="v2-ptitle">Device</p><dl class="v2-dl" data-slot="device"></dl></div>
+                  <div class="v2-panel v2-form">
+                    <p class="v2-ptitle">Borrower</p>
+                    <label>Find a student<span class="v2-input s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Type a student's name or username" data-borrower aria-label="Find a student"></span></label>
+                    <ul class="v2-suggest" data-suggest></ul>
+                    <label>Assigned to *<span class="v2-input"><input type="text" data-assign aria-label="Assigned to"></span></label>
+                    <p class="v2-hint">Find a student by name or username. For staff or anyone not listed, type the name in Assigned to instead.</p>
+                  </div>
+                  <div class="v2-actions"><button type="button" class="v2-secondary sm" data-act="back">Cancel</button><button type="button" class="v2-primary sm" data-act="checkout">Confirm check-out</button></div>
+                  <p class="v2-hint">Confirming sets the status to Checked Out and records today as the date.</p>
+                </div>
+              </div>
+
+              <div class="scr v2" data-v="2" data-id="checkin">
+                <div class="v2-bar"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>LARA</b><span>Loan devices</span></div>
+                <div class="v2-body">
+                  <h3 class="v2-h">Check in a device</h3>
+                  <p class="v2-meta">Devices currently on loan. Select one to check it back in.</p>
+                  <label class="v2-input s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Device name, number or person" data-q aria-label="Search devices on loan"></label>
+                  <p class="v2-count" data-count></p>
+                  <ul class="v2-list" data-list></ul>
+                </div>
+              </div>
+
+              <div class="scr v2" data-v="2" data-id="checkindetail">
+                <div class="v2-bar"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>LARA</b><span>Loan devices</span></div>
+                <div class="v2-body">
+                  <h3 class="v2-h" data-slot="title">Check in</h3>
+                  <div class="v2-panel"><dl class="v2-dl" data-slot="device"></dl></div>
+                  <div class="v2-panel"><p class="v2-meta" data-slot="who"></p></div>
+                  <div class="v2-actions"><button type="button" class="v2-secondary sm" data-act="back">Cancel</button><button type="button" class="v2-primary sm" data-act="checkin">Check in</button></div>
+                </div>
+              </div>
+
+              <div class="scr v2" data-v="2" data-id="alldevices">
+                <div class="v2-bar"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>LARA</b><span>Loan devices</span></div>
+                <div class="v2-body">
+                  <h3 class="v2-h">All loan devices</h3>
+                  <p class="v2-meta">Filter by status, or add and remove loan devices.</p>
+                  <div class="v2-chips" role="group" aria-label="Filter by status">
+                    <label><input type="checkbox" data-chip="in" checked><span>Checked in</span></label>
+                    <label><input type="checkbox" data-chip="out" checked><span>Checked out</span></label>
+                    <label><input type="checkbox" data-chip="na" checked><span>N/A</span></label>
+                  </div>
+                  <label class="v2-input s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Device name, number or person" data-q aria-label="Search all loan devices"></label>
+                  <p class="v2-count" data-count></p>
+                  <ul class="v2-list" data-list></ul>
+                </div>
+              </div>
+
+              <div class="scr v2" data-v="2" data-id="loanstats">
+                <div class="v2-bar"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>LARA</b><span>Loan devices</span></div>
+                <div class="v2-body">
+                  <h3 class="v2-h">Loan statistics</h3>
+                  <div class="v2-kpis" data-kpis></div>
+                  <div class="v2-panel"><p class="v2-ptitle">How long current loans have been out</p><div class="v2-bars" data-chart="loanage"></div></div>
+                  <div class="v2-panel"><p class="v2-ptitle">On loan by year level</p><div class="v2-bars" data-chart="loanyear"></div></div>
+                  <div class="v2-panel"><p class="v2-ptitle">On loan by device type</p><div class="v2-bars" data-chart="loantype"></div></div>
+                </div>
+              </div>
+
+              <div class="scr v2" data-v="2" data-id="scan">
+                <div class="v2-bar"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>LARA</b><span>Assets</span></div>
+                <div class="v2-body">
+                  <h3 class="v2-h">Scan an asset</h3>
+                  <div class="v2-searchrow"><span class="v2-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Asset number, serial or person</span><button type="button" class="v2-primary" data-act="scan">Scan</button></div>
+                  <div class="scanview light" data-scanview><i class="laser"></i><span>Select Scan, then point the camera at the asset tag</span></div>
+                  <div class="scanres" data-scanres hidden>
+                    <ul class="v2-list"><li><button type="button" data-act="openasset" data-key="A10482"><b>Laptop · #A10482</b><span>Surface Laptop 5 · ICT stock (student)</span><em class="badge ok">Audited</em></button></li></ul>
+                    <p class="v2-hint">Select the result to see the asset, record an audit or return it to stock.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="scr v2" data-v="2" data-id="assetsearch">
+                <div class="v2-bar"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>LARA</b><span>Assets</span></div>
+                <div class="v2-body">
+                  <h3 class="v2-h">Find an asset</h3>
+                  <p class="v2-meta">Search by asset number, serial number, person (current or previous owner) or model.</p>
+                  <label class="v2-input s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Asset number, serial, person, previous owner or model" data-q aria-label="Search assets"></label>
+                  <p class="v2-count" data-count></p>
+                  <ul class="v2-list" data-list></ul>
+                </div>
+              </div>
+
+              <div class="scr v2" data-v="2" data-id="assetdetail">
+                <div class="v2-bar"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>LARA</b><span>Assets</span></div>
+                <div class="v2-body">
+                  <div class="v2-hrow"><h3 class="v2-h" data-slot="title">Asset</h3><span data-slot="badge"></span></div>
+                  <div class="v2-panel"><dl class="v2-dl" data-slot="device"></dl></div>
+                  <div class="v2-actions"><button type="button" class="v2-primary sm" data-act="audit">Record audit</button><button type="button" class="v2-secondary sm" data-act="restock">Return to ICT stock</button></div>
+                  <button type="button" class="v2-link" data-act="holder" data-slot="holder"></button>
+                  <div class="v2-panel"><p class="v2-ptitle">Notes</p><p class="v2-meta" data-slot="notes"></p></div>
+                </div>
+              </div>
+
+              <div class="scr v2" data-v="2" data-id="userdevices">
+                <div class="v2-bar"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>LARA</b><span>Assets</span></div>
+                <div class="v2-body">
+                  <h3 class="v2-h" data-slot="title">Devices</h3>
+                  <p class="v2-meta" data-slot="meta"></p>
+                  <ul class="v2-list" data-list></ul>
+                </div>
+              </div>
+
+              <div class="scr v2" data-v="2" data-id="assetstats">
+                <div class="v2-bar"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>LARA</b><span>Assets</span></div>
+                <div class="v2-body">
+                  <h3 class="v2-h">Asset statistics</h3>
+                  <div class="v2-kpis" data-kpis></div>
+                  <div class="v2-panel">
+                    <p class="v2-ptitle">Devices</p>
+                    <button type="button" class="v2-link" data-act="assetmode" data-mode="missing">View missing devices</button>
+                    <button type="button" class="v2-link" data-act="assetmode" data-mode="multi">Users with more than one device</button>
+                    <button type="button" class="v2-link" data-act="assetmode" data-mode="unknown">View unknown devices</button>
+                  </div>
+                  <div class="v2-panel"><p class="v2-ptitle">Who holds the devices</p><div class="v2-bars" data-chart="holders"></div></div>
+                  <div class="v2-panel"><p class="v2-ptitle">By device type</p><div class="v2-bars" data-chart="types"></div></div>
+                  <div class="v2-panel"><p class="v2-ptitle">Time since last audit</p><div class="v2-bars" data-chart="audits"></div></div>
+                  <div class="v2-panel"><p class="v2-ptitle">Student devices in use, by year level</p><div class="v2-bars" data-chart="years"></div></div>
+                  <div class="v2-panel"><p class="v2-ptitle">Laptop leases by end year</p><div class="v2-bars" data-chart="leases"></div></div>
+                </div>
+              </div>
+
+              <div class="scr v2" data-v="2" data-id="repairs">
+                <div class="v2-bar"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>LARA</b><span>Repairs</span></div>
+                <div class="v2-body">
+                  <div class="v2-hrow"><h3 class="v2-h">Repairs</h3><button type="button" class="v2-primary sm" data-act="newrepair">+ New repair</button></div>
+                  <p class="v2-meta">Repairs from the IT repair log. Add a repair with New repair, or select one to record its next step.</p>
+                  <div class="v2-kpis" data-kpis></div>
+                  <div class="v2-panel"><p class="v2-ptitle">Repairs by status</p><div class="v2-bars" data-chart="repstatus"></div></div>
+                  <p class="v2-ptitle pad">Repair list</p>
+                  <label class="v2-input s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Search ID, student, serial, device or fault" data-q aria-label="Search repairs"></label>
+                  <p class="v2-count" data-count></p>
+                  <ul class="v2-list" data-list></ul>
+                </div>
+              </div>
+
+              <div class="scr v2" data-v="2" data-id="repairdetail">
+                <div class="v2-bar"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>LARA</b><span>Repairs</span></div>
+                <div class="v2-body">
+                  <div class="v2-hrow"><h3 class="v2-h" data-slot="title">Repair</h3><span data-slot="badge"></span></div>
+                  <div class="v2-panel">
+                    <p class="v2-ptitle">What happens next</p>
+                    <ol class="v2-steps" data-steps></ol>
+                    <div class="v2-actions"><button type="button" class="v2-primary sm" data-act="nextstep">Record next step</button><button type="button" class="v2-secondary sm" data-act="editrepair">Edit</button></div>
+                  </div>
+                  <div class="v2-panel"><p class="v2-ptitle">Student and device</p><dl class="v2-dl" data-slot="device"></dl></div>
+                  <div class="v2-panel"><p class="v2-ptitle">Notes</p><ul class="v2-notes" data-slot="notes"></ul></div>
+                </div>
+              </div>
+
+              <div class="scr v2" data-v="2" data-id="repairedit">
+                <div class="v2-bar"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>LARA</b><span>Repairs</span></div>
+                <div class="v2-body">
+                  <h3 class="v2-h" data-slot="title">New repair</h3>
+                  <div class="v2-panel v2-form v2-grid2">
+                    <label>Student or user *<span class="v2-input"><input type="text" data-f="who"></span></label>
+                    <label>Year<span class="v2-input"><input type="text" data-f="year"></span></label>
+                    <label>Device *<span class="v2-input"><input type="text" data-f="device"></span></label>
+                    <label>Serial number<span class="v2-input"><input type="text" data-f="serial"></span></label>
+                    <label class="wide">Fault *<span class="v2-input"><input type="text" data-f="fault"></span></label>
+                    <label>Quote<span class="v2-input"><input type="text" data-f="quote"></span></label>
+                    <label>Status<span class="v2-input"><select data-f="stage"></select></span></label>
+                  </div>
+                  <div class="v2-actions"><button type="button" class="v2-secondary sm" data-act="back">Cancel</button><button type="button" class="v2-primary sm" data-act="saverepair">Save</button></div>
+                </div>
+              </div>
+              <!-- Version 2's account screens are the same as version 1's, in version 1's look. lara.js copies them in. -->
+            </div>
+            <div class="st-status"><span class="st-sname">HomePage</span><span class="st-dim">640 × 1136 · Phone</span><span class="st-zoom">50%</span></div>
+          </div>
+
+          <!-- Properties -->
+          <aside class="st-props" aria-label="Screen properties">
+            <div class="pane-h"><b class="p-title">HomePage</b><span class="p-kind">Screen</span></div>
+            <div class="pane-tabs wide"><span class="on">Properties</span><span>Advanced</span></div>
+            <div class="p-body">
+              <p class="p-about"></p>
+              <dl class="p-grid">
+                <dt>Controls</dt><dd class="p-ctl"></dd>
+                <dt>Data</dt><dd class="p-src"></dd>
+              </dl>
+              <div class="p-note" hidden></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <p class="studio-foot">Recreated from the app’s source with sample data. No real people, records or school details appear here. Fonts and colours match each version: Lato on dark navy for v1, Segoe UI for v2, with its colour tokens set to this site's palette.</p>
+    </div>
+  </section>
+
+  <!-- ============================ V1 → V2 ============================ -->
+  <section class="sec" id="changes">
+    <div class="wrap">
+      <div class="sec-head"><div>
+        <span class="kick">Version 1 → Version 2</span>
+        <h2>Same app. Rebuilt to be read, not just used.</h2>
+        <p>Version 1 proved the idea: one place for loans, assets and repairs. Version 2 kept every screen people relied on and rebuilt the experience around a design system, live statistics and guided workflows.</p>
+      </div></div>
+      <div class="vs">
+        <article class="vcard v1c">
+          <span class="vtag">Version 1</span>
+          <h3>The original</h3>
+          <ul>
+            <li>A bold, dark launcher: the letters <b>L·A·R·A</b> are the buttons</li>
+            <li>Check-out and check-in from searchable galleries</li>
+            <li>Barcode scanning to find and audit assets</li>
+            <li>Repairs linked out to the repair spreadsheet</li>
+            <li>Onboarding and offboarding forms with a password generator</li>
+          </ul>
+          <dl class="vnums"><div><dt>Screens</dt><dd>44</dd></div><div><dt>Controls</dt><dd>1,811</dd></div><div><dt>Galleries</dt><dd>13</dd></div><div><dt>Named formulas</dt><dd>0</dd></div></dl>
+        </article>
+        <div class="varrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <article class="vcard v2c">
+          <span class="vtag">Version 2</span>
+          <h3>The rebuild</h3>
+          <ul>
+            <li>A Fluent-style <b>design system</b>: 27 named tokens for colour, surface and status</li>
+            <li><b>Responsive</b> card layouts that reflow from phone to tablet to desktop</li>
+            <li><b>Live dashboards</b> for loans, assets and repairs, built from named formulas</li>
+            <li>Repairs brought <b>into the app</b>, with a seven-stage workflow and edit forms</li>
+            <li>A loan history log in Dataverse, an overdue finder and clear notifications</li>
+          </ul>
+          <dl class="vnums"><div><dt>Screens</dt><dd>48</dd></div><div><dt>Controls</dt><dd>2,702</dd></div><div><dt>Galleries</dt><dd>48</dd></div><div><dt>Named formulas</dt><dd>69</dd></div></dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ HOW IT'S BUILT ============================ -->
+  <section class="sec alt" id="build">
+    <div class="wrap">
+      <div class="sec-head"><div>
+        <span class="kick">How it’s built</span>
+        <h2>Power Platform, end to end.</h2>
+        <p>A canvas app over Dataverse and Excel Online, with the logic kept in named formulas so every screen reads from the same source of truth.</p>
+      </div></div>
+
+      <div class="flow">
+        <div class="fcol">
+          <p class="fh">Data</p>
+          <div class="fnode dv"><b>Dataverse</b><span>Loan devices</span><span>Asset register</span><span>Loan history <em>v2</em></span></div>
+          <div class="fnode xl"><b>Excel Online (Business)</b><span>Student and staff registers</span><span>Entry and exit logs</span><span>Repair log <em>v2</em></span></div>
+        </div>
+        <div class="flink" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M0 12h52M46 6l6 6-6 6"/></svg></div>
+        <div class="fcol">
+          <p class="fh">App</p>
+          <div class="fnode app"><b>LARA canvas app</b><span>Named formulas: one source of truth</span><span>Galleries, forms and edit screens</span><span>Barcode reader for audits</span><span>Patch, IfError and Notify for safe writes</span></div>
+        </div>
+        <div class="flink" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M0 12h52M46 6l6 6-6 6"/></svg></div>
+        <div class="fcol">
+          <p class="fh">People</p>
+          <div class="fnode ppl"><b>IT team</b><span>Lend, return and audit</span><span>Track repairs to payment</span><span>Check loan and asset numbers</span></div>
+        </div>
+      </div>
+
+      <div class="tokens">
+        <div class="tk-head"><h3>The v2 design system</h3><p>Every colour in version 2 comes from a named token, so a theme change is one edit, not two thousand. Shown here in this site's colours.</p></div>
+        <div class="swatches">
+          <div style="--c:#1E2C3A"><i></i><b>ColorBrandPrimary</b><code>#1E2C3A</code></div>
+          <div style="--c:#3F6485"><i></i><b>ColorBrandSecondary</b><code>#3F6485</code></div>
+          <div style="--c:#E4EAEF"><i></i><b>ColorBrandSubtle</b><code>#E4EAEF</code></div>
+          <div style="--c:#F4EFE3"><i></i><b>ColorSurfacePage</b><code>#F4EFE3</code></div>
+          <div style="--c:#2B2A25"><i></i><b>ColorTextPrimary</b><code>#2B2A25</code></div>
+          <div style="--c:#6E6A5C"><i></i><b>ColorTextSecondary</b><code>#6E6A5C</code></div>
+          <div style="--c:#0E700E"><i></i><b>ColorSuccessFg</b><code>#0E700E</code></div>
+          <div style="--c:#8A3707"><i></i><b>ColorWarningFg</b><code>#8A3707</code></div>
+          <div style="--c:#C50F1F"><i></i><b>ColorDangerFg</b><code>#C50F1F</code></div>
+          <div style="--c:#DCE5EC"><i></i><b>ColorInfoBg</b><code>#DCE5EC</code></div>
+        </div>
+      </div>
+
+      <div class="formulas">
+        <h3>Formulas worth a look</h3>
+        <div class="fgrid">
+          <article class="fcard">
+            <span class="fk">Repairs · named formula</span>
+            <h4>Messy statuses, one clean workflow</h4>
+            <p>The repair log had years of free-text statuses. One formula maps every legacy wording onto a seven-stage workflow, so the dashboard and the “what happens next” stepper always agree.</p>
+            <pre><code class="pfx">RepStage, With(
+    {s: Lower(Trim(Status))},
+    If(
+        s = "parent contact pending", 1,
+        s = "parent contacted", 2,
+        s = "sent for repair", 3,
+        StartsWith(s, "repair complete"), 4,
+        s = "invoice sent" ||
+          StartsWith(s, "waiting payment"), 5,
+        s = "invoice paid", 6,
+        s = "complete", 7,
+        0
+    )
+)</code></pre>
+          </article>
+          <article class="fcard">
+            <span class="fk">Loans · named formula</span>
+            <h4>How long has it been out?</h4>
+            <p>Loan dates were stored as free text in two formats. The app reads both, works out days on loan, and groups loans into age buckets for the statistics screen.</p>
+            <pre><code class="pfx">LoanSince, IfError(
+    DateValue(assignedOn, "en-AU"),
+    IfError(DateValue(assignedOn, "en-US"), Blank())
+),
+LsBucket, If(
+    IsBlank(LoanDays), "Date unreadable",
+    LoanDays &lt;= 7, "0 to 7 days",
+    LoanDays &lt;= 14, "8 to 14 days",
+    LoanDays &lt;= 30, "15 to 30 days",
+    LoanDays &lt;= 60, "31 to 60 days",
+    "Over 60 days"
+)</code></pre>
+          </article>
+          <article class="fcard">
+            <span class="fk">Assets · OnSelect</span>
+            <h4>Scan, audit, back to stock</h4>
+            <p>One tap after a scan stamps the audit date, returns the device to stock and keeps the previous owner in the notes, so nothing is lost when a device changes hands.</p>
+            <pre><code class="pfx">Patch(
+    ASSET_LISTS, rec,
+    {
+        audit: Text(Today(), "yyyy-mm-dd"),
+        assignedOn: Text(Today(), "yyyy-mm-dd"),
+        notes: Coalesce(rec.notes, "") &amp;
+            "Previous Owner: " &amp; previousOwner &amp; ";",
+        userName: "ICT STOCK " &amp; roleType,
+        assignedTo: "ICT STOCK " &amp; roleType
+    }
+)</code></pre>
+          </article>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sec outro">
+    <div class="wrap">
+      <p class="say">Built with Power Apps, used every day.</p>
+      <a class="btn pa" href="index.html#projects" data-portal="light" data-label="Back to work."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to the other projects</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site wrap">L.A.R.A · Microsoft Power Apps canvas app by Carlo Cunanan. Power Apps is a trademark of Microsoft.</footer>
+<script src="lara/lara.js?v=9"></script>
+</body>
+</html>

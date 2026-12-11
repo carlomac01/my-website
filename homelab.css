@@ -1,0 +1,164 @@
+/* ============================ HOME LAB: interactive 3D rack ============================
+   The rack is built from plain CSS 3D boxes by homelab.js (no library, no WebGL).
+   Sizes in homelab.js: 1U = 40px, panel width 240px, rack depth 234px. */
+
+.hl{display:grid;grid-template-columns:560px 1fr;gap:56px;align-items:start}
+
+/* --- Stage --- */
+.hl-stagewrap{position:relative}
+.hl-stage{position:relative;height:600px;perspective:1700px;perspective-origin:50% 40%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(60% 55% at 50% 42%,rgba(255,255,255,.65),transparent 70%)}
+.hl-stage.drag{cursor:grabbing}
+.hl-rig{position:absolute;left:50%;top:49%;width:0;height:0;transform-style:preserve-3d;transition:scale .55s cubic-bezier(.2,.8,.2,1)}
+.hl-stage.explode .hl-rig{scale:.82}
+.bx{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.fc{position:absolute;backface-visibility:hidden;background:#1A222B;overflow:hidden}
+.fc.left,.fc.right{background:#121920}
+.fc.top{background:#232D38}
+.fc.bottom{background:#0E1419}
+.fc.back{background:#151C23}
+
+/* Floor shadow that turns with the rack */
+.hl-floor{position:absolute;left:0;top:0;width:520px;height:440px;margin:-220px 0 0 -260px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(30,44,58,.38),rgba(30,44,58,.12) 60%,transparent);pointer-events:none}
+
+/* --- Frame --- */
+.frame .fc{transition:opacity .5s}
+.post .fc.front{background:#10161C repeating-linear-gradient(180deg,transparent 0 7px,#05080B 7px 11px,transparent 11px 20px) center/5px 100% no-repeat}
+.post .fc.front,.post .fc.back{background-color:#10161C}
+.post.l .fc.front{overflow:visible}
+.ulab{position:absolute;right:15px;width:20px;text-align:right;font:600 9px/1 var(--body);color:rgba(169,188,203,.55);transform:translateY(-50%)}
+.cap .fc.front{background:linear-gradient(180deg,#24303B,#161E26)}
+.cap .fc.top{background:linear-gradient(90deg,#1B242D,#2A3642 50%,#1B242D)}
+.handle .fc{background:#1C252E}
+.handle .fc.top{background:#2B3743}
+.glass{position:absolute;left:0;top:0;backface-visibility:visible;pointer-events:none;
+  background:linear-gradient(115deg,rgba(26,36,46,.86),rgba(16,22,29,.8) 40%,rgba(70,92,112,.62) 55%,rgba(16,22,29,.82) 70%);
+  box-shadow:inset 0 0 0 1px rgba(169,188,203,.12)}
+.hl-stage.explode .frame .fc,.hl-stage.explode .glass{opacity:.12}
+
+/* --- Units --- */
+.unit{cursor:pointer;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.unit .fc{transition:filter .3s}
+.unit .fc.front{background:#1C252F;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 rgba(0,0,0,.5)}
+.unit:not(.rear).hov .fc.front,.unit:not(.rear).sel .fc.front,.unit:not(.rear).lit .fc.front,.unit.rear.hov .fc.back,.unit.rear.sel .fc.back,.unit.rear.lit .fc.back{box-shadow:inset 0 0 0 2px #A9BCCB,0 0 18px rgba(169,188,203,.45)}
+.hl-stage.dim .unit:not(.sel):not(.lit) .fc{filter:brightness(.45) saturate(.6)}
+.ear{position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#3B4855;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+.ear.l{left:5px}.ear.r{right:5px}
+
+/* Fan unit */
+.unit.k-fan .fc.back{display:flex;align-items:center;justify-content:center;gap:22px;background:#151C23}
+.fanc{position:relative;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle,#0B0F13 0 30%,transparent 31%),repeating-radial-gradient(circle,#2A3540 0 2px,#0B0F13 2px 7px);box-shadow:inset 0 0 0 3px #2A3540}
+.fanc b{position:absolute;inset:6px;border-radius:50%;background:conic-gradient(from 0deg,rgba(169,188,203,.28) 0 14%,transparent 14% 20%,rgba(169,188,203,.28) 20% 34%,transparent 34% 40%,rgba(169,188,203,.28) 40% 54%,transparent 54% 60%,rgba(169,188,203,.28) 60% 74%,transparent 74% 80%,rgba(169,188,203,.28) 80% 94%,transparent 94%);animation:hlSpin .7s linear infinite}
+.lcd{font:600 10px/1 ui-monospace,Consolas,monospace;color:#7FE0A0;background:#06100A;padding:5px 6px;border-radius:3px;letter-spacing:.08em}
+@keyframes hlSpin{to{transform:rotate(360deg)}}
+
+/* Touch display */
+.k-screen .fc.front{padding:7px 14px;background:#0E1318}
+.scr{height:100%;border-radius:3px;background:linear-gradient(120deg,#13233A,#1E3B5C 45%,#2E5C80);display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-content:center;padding:6px 12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.scr .st{display:flex;align-items:center;gap:6px;font:600 10px/1 var(--body);color:#E6EEF5;letter-spacing:.02em}
+.scr .st i{width:6px;height:6px;border-radius:50%;background:#6BE39A;box-shadow:0 0 6px #6BE39A}
+.scr svg{grid-row:1/span 3;grid-column:2;width:100%;height:46px;align-self:center}
+.scr path{fill:none;stroke:#9FD2FF;stroke-width:1.6}
+.scr .ar{fill:rgba(159,210,255,.15);stroke:none}
+
+/* Patch panel */
+.k-patch .fc.front{display:flex;align-items:center;justify-content:center;gap:4px;background:#11171D}
+.k-patch .fc.front i{width:12px;height:9px;border-radius:1px;background:#05080B;box-shadow:inset 0 -2px 0 #2A3540}
+
+/* Brush panel (0.5U) */
+.k-brush .fc.front{display:flex;align-items:center;background:#151B21}
+.k-brush .br{height:9px;margin:0 22px;flex:1;border-radius:2px;background:repeating-linear-gradient(90deg,#0A0D10 0 1px,#232B33 1px 2px);box-shadow:inset 0 0 0 1px #2D3640}
+
+/* PoE switch in its printed faceplate */
+.k-switch .fc.front{display:flex;align-items:center;gap:6px;padding:0 16px;background:#191F25 radial-gradient(circle,#11161B 0 2.4px,transparent 2.6px) 0 0/9px 9px}
+/* Fixed width so the patch leads in homelab.js line up: port n's centre is at -80.5 + 17n px from the middle */
+.k-switch .sw{position:absolute;left:50%;top:50%;box-sizing:border-box;width:190px;height:24px;margin:-12px 0 0 -95px;display:flex;align-items:center;gap:4px;padding:0 8px;border-radius:3px;background:#2A2F34;box-shadow:inset 0 0 0 1px #3A4047}
+.k-switch .sw i{position:relative;width:13px;height:11px;border-radius:1px;background:#06090C}
+.k-switch .sw i::after{content:"";position:absolute;right:1px;top:1px;width:3px;height:2px;background:#5DDB86;animation:hlBlink 1.2s steps(2) infinite;animation-delay:var(--d,0s)}
+.k-switch .sw i.up{margin-left:6px}
+.k-switch .sw i.sfp{width:15px;background:#0B0F13;box-shadow:inset 0 0 0 2px #3A4047}
+.k-switch .sw i.sfp::after,.k-switch .sw i.idle::after{display:none}
+.k-switch .sw small{font:600 7px/1 var(--body);color:#A9B3BC;margin-right:6px;letter-spacing:.06em}
+@keyframes hlBlink{50%{opacity:.15}}
+
+
+/* Pi nodes: 1U dual Raspberry Pi 5 mount, ports facing forward */
+.k-sbc .fc.front{display:flex;align-items:center;gap:30px;padding:0 22px 0 20px;background:#171D23}
+.k-sbc .kk{margin-right:auto;font:800 italic 17px/1 var(--display);color:#E8EDF2;letter-spacing:-.04em}
+.k-sbc .pi{display:flex;align-items:center;gap:3px;padding:3px 4px;border-radius:2px;background:#0F1418;box-shadow:inset 0 0 0 1px #3A444E}
+.k-sbc .pi .rj{width:14px;height:12px;border:1.5px solid #D8DEE3;border-radius:1px;background:#0A0D10}
+.k-sbc .pi .us{width:10px;height:24px;border-radius:1px;background:linear-gradient(#0A0D10 0 0) 2px 3px/6px 7px no-repeat,linear-gradient(#0A0D10 0 0) 2px 14px/6px 7px no-repeat,#AEB7BF}
+.k-sbc .pi .us.b{background:linear-gradient(#2D6BD6 0 0) 2px 3px/6px 7px no-repeat,linear-gradient(#2D6BD6 0 0) 2px 14px/6px 7px no-repeat,#D6DCE1}
+
+/* Mini PC: I/O pass-through on the left, the ThinkCentre in its printed tray on the right */
+.k-mini .fc.front{display:flex;align-items:center;gap:7px;padding:0 16px;background:#14191E}
+.k-mini .io{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:30px;height:33px;border-radius:2px;background:#0F1418;box-shadow:inset 0 0 0 1px #3A444E}
+.k-mini .io .rj{width:13px;height:9px;border:1.5px solid #D8DEE3;border-radius:1px;background:#0A0D10}
+.k-mini .io .hd{width:16px;height:5px;border:1.5px solid #D8DEE3;border-radius:1px 1px 4px 4px;background:#0A0D10}
+.k-mini .bay{position:relative;flex:1;height:33px;border-radius:2px;background:#0B0F13 repeating-linear-gradient(135deg,transparent 0 6px,#161C22 6px 9px);box-shadow:inset 0 0 0 1px #2C333A}
+.k-mini .pc{position:absolute;left:5px;right:5px;top:4px;height:17px;border-radius:2px;background:#1E2328 repeating-linear-gradient(90deg,transparent 0 3px,#14181C 3px 5px);box-shadow:inset 0 0 0 1px #2C333A}
+.k-mini .pc i{position:absolute;top:6px;width:8px;height:5px;background:#2D6BD6;border-radius:1px}
+.k-mini .pc i:nth-child(1){left:8px}.k-mini .pc i:nth-child(2){left:19px}
+.k-mini .pc b{position:absolute;right:9px;top:7px;width:11px;height:3px;background:#E2231A}
+.k-mini .pc em{position:absolute;right:27px;top:6px;width:4px;height:4px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 5px #fff}
+
+/* Drive bay: two 3.5-inch hot-swap caddies side by side, latch left, activity light right */
+.k-hdd .fc.front{display:flex;align-items:center;justify-content:center;gap:6px;background:#151B21}
+.k-hdd .cad{position:relative;width:98px;height:30px;border-radius:2px;background:#22292F repeating-linear-gradient(90deg,transparent 0 4px,#171C21 4px 6px) 26px 7px/50px 16px no-repeat;box-shadow:inset 0 0 0 1px #343C44}
+.k-hdd .cad b{position:absolute;left:5px;top:6px;bottom:6px;width:13px;border-radius:2px;background:#0E1317;box-shadow:inset 0 0 0 1.5px #6B7580}
+.k-hdd .cad i{position:absolute;right:7px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#3FA9FF;box-shadow:0 0 5px #3FA9FF;animation:hlBlink 2.2s steps(2) infinite;animation-delay:var(--d,0s)}
+
+/* Keystone jacks either side of the switch, and port numbers on the patch panel */
+.k-switch .ks{position:absolute;top:50%;width:10px;height:12px;margin-top:-4px;padding:1.5px;box-sizing:border-box;border-radius:1px;background:#E3E8EC}
+.k-switch .ks::before{position:absolute;top:-9px;left:0;right:0;text-align:center;font:600 6px/1 var(--body);color:#A9B3BC}
+.k-switch .ks.l{left:14px}.k-switch .ks.l::before{content:"1"}
+.k-switch .ks.r{right:14px}.k-switch .ks.r::before{content:"2"}
+.k-switch .ks i{display:block;height:100%;background:#0A0D10}
+.k-patch .fc.front{counter-reset:p}
+.k-patch .fc.front i{position:relative;margin-top:7px}
+.k-patch .fc.front i::before{counter-increment:p;content:counter(p);position:absolute;top:-7px;left:-2px;right:-2px;text-align:center;font:600 5.5px/1 var(--body);color:#8E99A4}
+
+/* Rear faces (the fan unit overrides this with its own panel) */
+.unit .fc.back{background:#141A20 repeating-linear-gradient(90deg,transparent 0 5px,#0B0F13 5px 7px) center/70% 40% no-repeat}
+
+/* Patch leads between the patch panel and the switch */
+.leads{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;transition:opacity .4s}
+.leads path{fill:none;stroke:#0A0C0E;stroke-width:2.6;stroke-linecap:round}
+.leads path.l2{stroke:#2C343C;stroke-width:1}
+.hl-stage.explode .leads,.hl-stage.pulled .leads{opacity:0}
+
+.hl-stage.off *{animation-play-state:paused!important}
+
+/* --- Controls under the stage --- */
+.hl-ctrl{display:flex;justify-content:center;gap:6px;margin-top:-6px}
+.hl-ctrl button{padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.45);color:var(--ink);font:500 14px var(--body);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.hl-ctrl button:hover{border-color:var(--blue)}
+.hl-ctrl button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--sand)}
+.hl-hint{margin:12px 0 0;text-align:center;color:var(--muted);font-size:14px}
+
+/* --- Unit list and detail card --- */
+.hl-list{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hl-list button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.4);color:var(--ink);font:500 14px/1.2 var(--body);text-align:left;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.hl-list button .u{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.hl-list button:hover,.hl-list button.hov,.hl-list button.lit{border-color:var(--blue);background:rgba(255,255,255,.75)}
+.hl-list button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--sand)}
+.hl-list button[aria-pressed="true"] .u{color:var(--mist)}
+
+.hl-card{position:relative;min-height:330px;padding:26px 28px;border-radius:18px;background:var(--paper);box-shadow:0 30px 60px -40px rgba(30,44,58,.45),inset 0 0 0 1px rgba(207,197,176,.7)}
+.hl-info{display:none}
+.hl-info.on{display:block;animation:hlIn .45s ease both}
+@keyframes hlIn{from{opacity:0;transform:translateY(8px)}}
+.hl-pos{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:99px;background:rgba(63,100,133,.1);color:var(--blue);font:600 12px var(--body);letter-spacing:.05em;text-transform:uppercase}
+.hl-info h3{margin:0 0 10px;font:600 30px/1.1 var(--display);letter-spacing:-.02em}
+.hl-info p{margin:0 0 12px;font-size:17px;line-height:1.55}
+.hl-info .hl-what{color:var(--muted);font-size:15px}
+.hl-job{padding:12px 14px;border-left:3px solid var(--blue);background:rgba(63,100,133,.07);border-radius:0 10px 10px 0}
+.hl-job b{display:block;margin-bottom:2px;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.hl-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0!important}
+.hl-tags span{padding:3px 10px;border-radius:99px;border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.hl-rules{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.hl-rules li{position:relative;padding-left:22px;font-size:16px;line-height:1.5}
+.hl-rules li::before{content:"";position:absolute;left:2px;top:.6em;width:9px;height:9px;border-radius:2px;background:var(--blue)}
+
+@media(prefers-reduced-motion:reduce){.fanc b,.k-switch .sw i::after,.k-hdd .cad i{animation:none}.unit{transition:none}}
